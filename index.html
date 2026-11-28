@@ -1,19 +1,1389 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OMNIAFORE — We Turn Ideas Into Digital Experiences</title>
-    <meta name="description" content="OMNIAFORE is a premium digital agency specializing in website development, custom software, motion design, and AI automation." />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-[#080812] text-[#c6d0f5] antialiased selection:bg-[#7b2fff]/30 selection:text-[#00f5ff] min-h-screen">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OMNIAFORE — Digital Experience Lab</title>
+  <meta name="description" content="OMNIAFORE helps brands and growing businesses launch standout websites, videos, custom software, and smart automation." />
+  <meta property="og:title" content="OMNIAFORE — Digital Experience Lab" />
+  <meta property="og:description" content="The last stop for all your design and development needs." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070a'/%3E%3Cpolygon points='5.5,6 10.6,6 16,20.2 16,26.8' fill='%23ffffff'/%3E%3Cpolygon points='26.5,6 21.4,6 16,20.2 16,26.8' fill='%2360a5fa'/%3E%3Cpolygon points='9.4,12.2 22.6,12.2 21.5,15.1 10.5,15.1' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: '#05070a',
+            azure: '#2563eb',
+            azureLight: '#3b82f6',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #05070a;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .glass-nav {
+      background: rgba(5, 7, 10, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .btn-azure {
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      box-shadow: 0 0 28px rgba(37, 99, 235, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    }
+    .btn-azure:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 38px rgba(59, 130, 246, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      filter: brightness(1.06);
+    }
+    .hero-vignette {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.14) 0%, rgba(5, 7, 10, 0.55) 48%, #05070a 84%),
+        linear-gradient(180deg, rgba(5, 7, 10, 0.55) 0%, rgba(5, 7, 10, 0.15) 45%, #05070a 100%);
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .marquee-mask {
+      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    }
+    .poster-card img,
+    .project-card img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+    .poster-card:hover img,
+    .project-card:hover img {
+      transform: scale(1.06);
+    }
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link.active {
+      color: #60a5fa;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Dynamic Palette Variables */
+    :root {
+      --canvas-bg: #05070a;
+      --accent: #2563eb;
+      --accent-light: #60a5fa;
+      --accent-dark: #1d4ed8;
+      --accent-rgb: 37, 99, 235;
+      --accent-text-on-btn: #ffffff;
+    }
+    body {
+      background-color: var(--canvas-bg);
+      transition: background-color 0.4s ease;
+    }
+    .text-blue-400 {
+      color: var(--accent-light) !important;
+    }
+    .bg-blue-600 {
+      background-color: var(--accent) !important;
+      color: var(--accent-text-on-btn) !important;
+    }
+    .btn-azure {
+      background: linear-gradient(180deg, var(--accent-light) 0%, var(--accent-dark) 100%) !important;
+      color: var(--accent-text-on-btn) !important;
+      box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+    }
+    .btn-azure:hover {
+      box-shadow: 0 0 38px rgba(var(--accent-rgb), 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent-light), var(--accent), var(--accent-dark)) !important;
+      box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.48) !important;
+    }
+    .nav-link.active {
+      color: var(--accent-light) !important;
+    }
+    .nav-link.active::after {
+      background: linear-gradient(90deg, transparent, var(--accent-light), transparent) !important;
+    }
+    .hero-vignette {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(var(--accent-rgb), 0.14) 0%, rgba(5, 7, 10, 0.55) 48%, var(--canvas-bg) 84%),
+        linear-gradient(180deg, rgba(5, 7, 10, 0.55) 0%, rgba(5, 7, 10, 0.15) 45%, var(--canvas-bg) 100%);
+    }
+
+    /* Architectural Obsidian Logo Shell */
+    .logo-shell {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(10, 14, 22, 0.92) 55%, rgba(var(--accent-rgb), 0.18) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* Full-Viewport 60fps Canvas Background Layer */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    main, footer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* iOS Safari & Mobile/Tablet Polish */
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    #home {
+      min-height: 92svh;
+    }
+
+    /* Editorial Light Mode Theme */
+    html.light {
+      color-scheme: light;
+    }
+    html.light body {
+      background-color: #f8fafc !important;
+      color: #09090b !important;
+    }
+    html.light .glass-nav {
+      background: rgba(248, 250, 252, 0.84) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    }
+    html.light #mobileMenu {
+      background: rgba(248, 250, 252, 0.97) !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    html.light .glass-pill {
+      background: rgba(255, 255, 255, 0.78) !important;
+      border: 1px solid rgba(15, 23, 42, 0.1) !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
+      color: #18181b !important;
+    }
+    html.light .glass-card {
+      background: rgba(255, 255, 255, 0.86) !important;
+      border: 1px solid rgba(15, 23, 42, 0.09) !important;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06) !important;
+    }
+    html.light .hero-vignette {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(var(--accent-rgb), 0.10) 0%, rgba(248, 250, 252, 0.72) 52%, #f8fafc 86%),
+        linear-gradient(180deg, rgba(248, 250, 252, 0.65) 0%, rgba(248, 250, 252, 0.25) 45%, #f8fafc 100%) !important;
+    }
+    html.light .text-white {
+      color: #09090b !important;
+    }
+    html.light .text-zinc-200 {
+      color: #27272a !important;
+    }
+    html.light .text-zinc-300 {
+      color: #3f3f46 !important;
+    }
+    html.light .text-zinc-400 {
+      color: #52525b !important;
+    }
+    html.light .text-zinc-500 {
+      color: #71717a !important;
+    }
+    html.light .border-white\/\[0\.06\],
+    html.light .border-white\/\[0\.07\],
+    html.light .border-white\/\[0\.08\],
+    html.light .border-white\/10,
+    html.light .border-white\/15 {
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    html.light .divide-white\/\[0\.08\] > :not([hidden]) ~ :not([hidden]) {
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    html.light .bg-\[\#05070a\] {
+      background-color: #f8fafc !important;
+    }
+    html.light .bg-\[\#090c12\],
+    html.light .bg-\[\#090c12\]\/90,
+    html.light .bg-\[\#0a0d14\]\/95,
+    html.light .bg-\[\#0b0f17\]\/90 {
+      background-color: rgba(255, 255, 255, 0.94) !important;
+    }
+    html.light .bg-white\/\[0\.04\],
+    html.light .bg-\[\#0d111a\] {
+      background-color: #f1f5f9 !important;
+      color: #09090b !important;
+    }
+    html.light .bg-black\/40 {
+      background-color: #f1f5f9 !important;
+      color: #18181b !important;
+    }
+    html.light .text-blue-400 {
+      color: var(--accent) !important;
+    }
+    /* Keep dark photography cards & buttons crisp white text in light mode */
+    html.light .poster-card .text-white,
+    html.light .project-card .text-white,
+    html.light .poster-card .text-zinc-300,
+    html.light .project-card .text-zinc-300 {
+      color: #ffffff !important;
+    }
+    html.light .poster-card .text-blue-400,
+    html.light .project-card .text-blue-400 {
+      color: var(--accent-light) !important;
+    }
+    html.light .project-card .glass-pill {
+      background: rgba(15, 23, 42, 0.55) !important;
+      border-color: rgba(255, 255, 255, 0.25) !important;
+      color: #ffffff !important;
+    }
+    html.light .btn-azure,
+    html.light .bg-blue-600 {
+      color: var(--accent-text-on-btn) !important;
+    }
+    html.light #toast {
+      background-color: #09090b !important;
+      color: #ffffff !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600/40 selection:text-white">
+
+  <!-- Real-Time 60fps Studio Background Canvas (Threads / Light Rays / Silk Waves / Shooting Stars) -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Frosted-Glass Navbar -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-40">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 group">
+        <span class="logo-shell relative w-9 h-9 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="navLogoWhite" x1="6" y1="6" x2="16" y2="27" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+            </defs>
+            <!-- Left architectural blade -->
+            <polygon points="5.5,6 10.6,6 16,20.2 16,26.8" fill="url(#navLogoWhite)" />
+            <!-- Right luminous accent blade -->
+            <polygon points="26.5,6 21.4,6 16,20.2 16,26.8" style="fill: var(--accent-light);" opacity="0.95" />
+            <!-- Precision Universal Quantifier crossbar -->
+            <polygon points="9.4,12.2 22.6,12.2 21.5,15.1 10.5,15.1" fill="#ffffff" />
+          </svg>
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="text-sm font-semibold tracking-[0.22em] uppercase text-white">OMNIA<span class="text-blue-400">FORE</span></span>
+          <span class="text-[9px] tracking-[0.26em] uppercase text-zinc-500 mt-1">Digital Lab</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-400" aria-label="Primary Navigation">
+        <a href="#home" data-nav="home" class="nav-link active hover:text-white">Home</a>
+        <a href="#services" data-nav="services" class="nav-link hover:text-white">Services</a>
+        <a href="#work" data-nav="work" class="nav-link hover:text-white">Work</a>
+        <a href="#why-us" data-nav="why-us" class="nav-link hover:text-white">Why Us</a>
+        <a href="#contact" data-nav="contact" class="nav-link hover:text-white">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="themeModeBtn" type="button" aria-label="Switch light or dark mode" class="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-zinc-300 hover:text-white transition">
+          <i id="themeModeIcon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+        <button id="navDiscussBtn" type="button" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium text-white btn-azure">
+          Let's Discuss
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" class="md:hidden w-9 h-9 rounded-lg glass-pill flex items-center justify-center text-zinc-300 hover:text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#05070a]/95 backdrop-blur-xl px-6 py-5 space-y-4">
+      <div class="flex flex-col space-y-3 text-sm text-zinc-300">
+        <a href="#home" class="mobile-nav-link hover:text-white py-1">Home</a>
+        <a href="#services" class="mobile-nav-link hover:text-white py-1">Services</a>
+        <a href="#work" class="mobile-nav-link hover:text-white py-1">Work</a>
+        <a href="#why-us" class="mobile-nav-link hover:text-white py-1">Why Us</a>
+        <a href="#contact" class="mobile-nav-link hover:text-white py-1">Contact</a>
+      </div>
+      <button id="mobileDiscussBtn" type="button" class="w-full py-2.5 rounded-full text-sm font-medium text-white btn-azure">
+        Let's Discuss
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-Viewport Editorial Hero -->
+    <section id="home" class="relative min-h-[92vh] flex items-center justify-center pt-24 pb-20 overflow-hidden">
+      <!-- Clean Ambient Vignette + Orbital Vortex Hero Canvas -->
+      <div class="absolute inset-0 z-0 pointer-events-none">
+        <div class="hero-vignette absolute inset-0"></div>
+        <canvas id="heroVortexCanvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
+        <!-- Frosted Pill Tags -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 mb-8">
+          <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs text-zinc-200 tracking-wide inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+            Concept
+          </span>
+          <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs text-zinc-200 tracking-wide">Craft</span>
+          <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs text-zinc-200 tracking-wide">Conquer</span>
+        </div>
+
+        <!-- Mixed Editorial Headline -->
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-medium tracking-tight text-white leading-[1.06]">
+          The last stop for all your<br />
+          <span class="font-editorial text-5xl sm:text-7xl md:text-[5.25rem] text-blue-400 pr-1">design</span>
+          and
+          <span class="font-editorial text-5xl sm:text-7xl md:text-[5.25rem] text-white pl-1">development</span>
+          needs.
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed font-light">
+          OMNIAFORE helps brands and growing businesses launch standout websites, videos, custom software, and smart automation—all under one roof.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <button id="heroDiscussBtn" type="button" class="px-7 py-3.5 rounded-full text-sm font-medium text-white btn-azure inline-flex items-center gap-2">
+            Let's Discuss
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </button>
+          <a href="#work" class="px-7 py-3.5 rounded-full text-sm font-medium text-zinc-200 glass-pill hover:bg-white/10 transition inline-flex items-center gap-2">
+            View Selected Work
+          </a>
+        </div>
+
+        <!-- Subtle Connect Row -->
+        <div class="mt-12 flex items-center justify-center gap-5 text-xs text-zinc-500">
+          <span class="uppercase tracking-[0.2em]">Connect</span>
+          <span class="w-6 h-px bg-white/15"></span>
+          <button id="heroCopyEmailBtn" type="button" class="text-zinc-400 hover:text-white transition inline-flex items-center gap-1.5">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+            Copy Email
+          </button>
+          <a href="#contact" class="text-zinc-400 hover:text-white transition inline-flex items-center gap-1.5">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            Brief Us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Capability & Stack Marquee -->
+    <section aria-label="Core Stack and Capabilities" class="py-10 border-y border-white/[0.06] bg-[#05070a]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 mb-5 text-center">
+        <p class="text-xs uppercase tracking-[0.22em] text-zinc-500">Everything you need to build and grow online</p>
+      </div>
+      <div class="marquee-mask overflow-hidden">
+        <div class="marquee-track items-center gap-10 text-zinc-400 text-sm font-medium tracking-wide">
+          <span class="px-4 py-2 rounded-full glass-pill">Website Development</span>
+          <span class="px-4 py-2 rounded-full glass-pill">Video Editing &amp; Reels</span>
+          <span class="px-4 py-2 rounded-full glass-pill">Graphic Design</span>
+          <span class="px-4 py-2 rounded-full glass-pill">Custom Web Apps</span>
+          <span class="px-4 py-2 rounded-full glass-pill">WhatsApp &amp; Voice AI</span>
+          <span class="px-4 py-2 rounded-full glass-pill">Workflow Automation</span>
+          <span class="px-4 py-2 rounded-full glass-pill">Brand Visual Kits</span>
+          <span class="px-4 py-2 rounded-full glass-pill">Digital Consulting</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="px-4 py-2 rounded-full glass-pill">Website Development</span>
+          <span class="px-4 py-2 rounded-full glass-pill">Video Editing &amp; Reels</span>
+          <span class="px-4 py-2 rounded-full glass-pill">Graphic Design</span>
+          <span class="px-4 py-2 rounded-full glass-pill">Custom Web Apps</span>
+          <span class="px-4 py-2 rounded-full glass-pill">WhatsApp &amp; Voice AI</span>
+          <span class="px-4 py-2 rounded-full glass-pill">Workflow Automation</span>
+          <span class="px-4 py-2 rounded-full glass-pill">Brand Visual Kits</span>
+          <span class="px-4 py-2 rounded-full glass-pill">Digital Consulting</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section: 3x2 Visual Poster Grid (All 6 OMNIAFORE Services) -->
+    <section id="services" class="py-24 sm:py-28">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-blue-400 mb-3">What We Do</p>
+            <h2 class="text-3xl sm:text-5xl font-medium tracking-tight text-white">
+              Explore our <span class="font-editorial text-4xl sm:text-6xl text-blue-400">services</span>
+            </h2>
+          </div>
+          <p class="text-sm text-zinc-400 max-w-sm">
+            Clear, practical creative and tech solutions—designed to help your brand look sharp and work smarter.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- 01 Website Development -->
+          <button type="button" data-service-pick="Website Development" class="poster-card group relative text-left rounded-2xl overflow-hidden border border-white/10 aspect-[5/4] bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <img src="assets/web-dev.jpg" alt="Website Development" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#05070a] via-[#05070a]/55 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <span class="text-[11px] uppercase tracking-[0.18em] text-blue-400">01</span>
+              <h3 class="mt-1 text-xl font-medium text-white leading-snug">
+                Website <span class="font-editorial text-2xl">Development</span>
+              </h3>
+              <p class="mt-2 text-xs text-zinc-300 leading-relaxed">
+                Fast, responsive websites and online stores designed to represent your brand cleanly and turn visitors into customers.
+              </p>
+            </div>
+          </button>
+
+          <!-- 02 Video Editing & Animation -->
+          <button type="button" data-service-pick="Video Editing & Animation" class="poster-card group relative text-left rounded-2xl overflow-hidden border border-white/10 aspect-[5/4] bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <img src="assets/video-editing.jpg" alt="Video Editing and Animation" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#05070a] via-[#05070a]/55 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <span class="text-[11px] uppercase tracking-[0.18em] text-blue-400">02</span>
+              <h3 class="mt-1 text-xl font-medium text-white leading-snug">
+                Video Editing &amp; <span class="font-editorial text-2xl">Animation</span>
+              </h3>
+              <p class="mt-2 text-xs text-zinc-300 leading-relaxed">
+                Polished reels, promo films, and motion graphics that hold attention and tell your brand story clearly.
+              </p>
+            </div>
+          </button>
+
+          <!-- 03 Graphic Design & Image Editing -->
+          <button type="button" data-service-pick="Graphic Design & Image Editing" class="poster-card group relative text-left rounded-2xl overflow-hidden border border-white/10 aspect-[5/4] bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <img src="assets/graphic-design.jpg" alt="Graphic Design and Image Editing" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#05070a] via-[#05070a]/55 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <span class="text-[11px] uppercase tracking-[0.18em] text-blue-400">03</span>
+              <h3 class="mt-1 text-xl font-medium text-white leading-snug">
+                Graphic Design &amp; <span class="font-editorial text-2xl">Visuals</span>
+              </h3>
+              <p class="mt-2 text-xs text-zinc-300 leading-relaxed">
+                Bold posters, social media kits, and refined visual assets that give your brand a consistent, memorable look.
+              </p>
+            </div>
+          </button>
+
+          <!-- 04 Custom Software & Platforms -->
+          <button type="button" data-service-pick="Custom Software & Platforms" class="poster-card group relative text-left rounded-2xl overflow-hidden border border-white/10 aspect-[5/4] bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <img src="assets/custom-software.jpg" alt="Custom Software and Platforms" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#05070a] via-[#05070a]/55 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <span class="text-[11px] uppercase tracking-[0.18em] text-blue-400">04</span>
+              <h3 class="mt-1 text-xl font-medium text-white leading-snug">
+                Custom <span class="font-editorial text-2xl">Software</span> &amp; Platforms
+              </h3>
+              <p class="mt-2 text-xs text-zinc-300 leading-relaxed">
+                Tailored web apps, dashboards, and client portals built to streamline how your team and customers work.
+              </p>
+            </div>
+          </button>
+
+          <!-- 05 AI & Business Automation -->
+          <button type="button" data-service-pick="AI & Business Automation" class="poster-card group relative text-left rounded-2xl overflow-hidden border border-white/10 aspect-[5/4] bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <img src="assets/ai-automation.jpg" alt="AI and Business Automation" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#05070a] via-[#05070a]/55 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <span class="text-[11px] uppercase tracking-[0.18em] text-blue-400">05</span>
+              <h3 class="mt-1 text-xl font-medium text-white leading-snug">
+                AI &amp; Business <span class="font-editorial text-2xl">Automation</span>
+              </h3>
+              <p class="mt-2 text-xs text-zinc-300 leading-relaxed">
+                Smart WhatsApp assistants, voice agents, and automated workflows that handle repetitive tasks around the clock.
+              </p>
+            </div>
+          </button>
+
+          <!-- 06 Full Digital Suite & Consulting -->
+          <button type="button" data-service-pick="Full Digital Suite & Consulting" class="poster-card group relative text-left rounded-2xl overflow-hidden border border-white/10 aspect-[5/4] bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <img src="assets/digital-suite.jpg" alt="Full Digital Suite and Consulting" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#05070a] via-[#05070a]/55 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <span class="text-[11px] uppercase tracking-[0.18em] text-blue-400">06</span>
+              <h3 class="mt-1 text-xl font-medium text-white leading-snug">
+                Full Digital <span class="font-editorial text-2xl">Suite</span> &amp; Consulting
+              </h3>
+              <p class="mt-2 text-xs text-zinc-300 leading-relaxed">
+                Dedicated design and development support for fast product launches, site audits, and ongoing growth.
+              </p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work: 2x2 Edge-to-Edge Visual Gallery -->
+    <section id="work" class="py-24 sm:py-28">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-blue-400 mb-3">Portfolio</p>
+            <h2 class="text-3xl sm:text-5xl font-medium tracking-tight text-white">
+              Project <span class="font-editorial text-4xl sm:text-6xl text-blue-400">Showcase</span>
+            </h2>
+          </div>
+
+          <!-- Clean Interactive Category Filters -->
+          <div id="projectFilters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-blue-600 text-white transition">All</button>
+            <button type="button" data-filter="web" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium glass-pill text-zinc-300 hover:text-white transition">Websites</button>
+            <button type="button" data-filter="mobile" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium glass-pill text-zinc-300 hover:text-white transition">Software</button>
+            <button type="button" data-filter="brand" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium glass-pill text-zinc-300 hover:text-white transition">Design</button>
+            <button type="button" data-filter="automation" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium glass-pill text-zinc-300 hover:text-white transition">AI &amp; Automation</button>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered dynamically from JS state so filters & modal stay in sync -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us: The OMNIAFORE Standard -->
+    <section id="why-us" class="py-24 sm:py-28 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <p class="text-xs uppercase tracking-[0.22em] text-blue-400 mb-3">The OMNIAFORE Standard</p>
+          <h2 class="text-3xl sm:text-5xl font-medium tracking-tight text-white leading-[1.1]">
+            Built for <span class="font-editorial text-4xl sm:text-6xl text-blue-400">speed</span>,<br />
+            crafted for <span class="font-editorial text-4xl sm:text-6xl text-white">impact</span>.
+          </h2>
+          <p class="mt-5 text-sm text-zinc-400 leading-relaxed max-w-md">
+            Every pixel has a job. We combine engineering discipline with editorial taste so your website feels unmistakable from the first second.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 divide-y divide-white/[0.08]">
+          <div class="pb-8 flex gap-6 items-start">
+            <span class="text-xs font-medium text-blue-400 pt-1">01</span>
+            <div>
+              <h3 class="text-xl font-medium text-white">Design That Earns Trust</h3>
+              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+                We move past generic templates to build clean, modern visuals and layouts that make visitors take your brand seriously in seconds.
+              </p>
+            </div>
+          </div>
+          <div class="py-8 flex gap-6 items-start">
+            <span class="text-xs font-medium text-blue-400 pt-1">02</span>
+            <div>
+              <h3 class="text-xl font-medium text-white">Built Fast &amp; Built to Last</h3>
+              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+                Every site, app, and automation is crafted to load quickly on phones and desktops, stay reliable under growth, and remain easy to update.
+              </p>
+            </div>
+          </div>
+          <div class="pt-8 flex gap-6 items-start">
+            <span class="text-xs font-medium text-blue-400 pt-1">03</span>
+            <div>
+              <h3 class="text-xl font-medium text-white">Direct, Weekly Progress</h3>
+              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+                You work straight with the people building your project—no layers of middlemen, clear timelines, and visible updates every week.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section: Dual-Form Hub (Submit Inquiry -> Google Sheets & Send Email) -->
+    <section id="contact" class="py-24 sm:py-28 relative overflow-hidden border-t border-white/[0.06]">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.14)_0%,transparent_65%)]"></div>
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Column: Editorial Intro & Direct Contact -->
+        <div class="lg:col-span-5">
+          <p class="text-xs uppercase tracking-[0.22em] text-blue-400 mb-3">Start a Project</p>
+          <h2 class="text-3xl sm:text-5xl font-medium tracking-tight text-white leading-[1.08]">
+            Ready to <span class="font-editorial text-4xl sm:text-6xl text-blue-400">Elevate</span><br />
+            your digital presence?
+          </h2>
+          <p class="mt-5 text-sm sm:text-base text-zinc-400 leading-relaxed max-w-md">
+            Have a project in mind? Share a quick brief or drop us a direct note—we'll get back to you within 24 hours with clear next steps.
+          </p>
+
+          <div class="mt-8 space-y-3">
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-500">Direct Email</p>
+                  <p class="text-sm text-white truncate">omniafore@gmail.com</p>
+                </div>
+              </div>
+              <button id="ctaCopyEmailBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill text-zinc-200 hover:bg-white/10 transition shrink-0">
+                Copy
+              </button>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-500">Typical Response</p>
+                  <p class="text-sm text-white">Within 24 Hours</p>
+                </div>
+              </div>
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">Accepting Clients</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Dual-Tab Interactive Form Card -->
+        <div class="lg:col-span-7">
+          <div class="glass-card bg-[#090c12]/90 rounded-2xl p-6 sm:p-8 border border-white/10 shadow-2xl">
+            <!-- Segmented Tab Switcher -->
+            <div class="grid grid-cols-2 p-1 rounded-full bg-white/[0.04] border border-white/[0.08] mb-6" role="tablist" aria-label="Contact form mode">
+              <button id="tabInquiryBtn" type="button" role="tab" aria-selected="true" class="py-2.5 px-4 rounded-full text-xs sm:text-sm font-medium bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] transition inline-flex items-center justify-center gap-2">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                Submit Inquiry
+              </button>
+              <button id="tabEmailBtn" type="button" role="tab" aria-selected="false" class="py-2.5 px-4 rounded-full text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition inline-flex items-center justify-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                Send Email
+              </button>
+            </div>
+
+            <!-- Panel 1: Submit Inquiry (Google Sheets Connected) -->
+            <div id="inquiryPanel">
+              <form id="inquiryForm" class="space-y-4">
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-2">Service Needed</label>
+                  <div id="serviceOptions" class="flex flex-wrap gap-2">
+                    <button type="button" data-service-opt="Website Development" class="service-opt px-3.5 py-1.5 rounded-full text-xs font-medium bg-blue-600 text-white transition">Website Development</button>
+                    <button type="button" data-service-opt="Video Editing & Animation" class="service-opt px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill text-zinc-300 hover:text-white transition">Video Editing &amp; Animation</button>
+                    <button type="button" data-service-opt="Graphic Design & Image Editing" class="service-opt px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill text-zinc-300 hover:text-white transition">Graphic Design &amp; Visuals</button>
+                    <button type="button" data-service-opt="Custom Software & Platforms" class="service-opt px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill text-zinc-300 hover:text-white transition">Custom Software &amp; Platforms</button>
+                    <button type="button" data-service-opt="AI & Business Automation" class="service-opt px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill text-zinc-300 hover:text-white transition">AI &amp; Business Automation</button>
+                    <button type="button" data-service-opt="Full Digital Suite & Consulting" class="service-opt px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill text-zinc-300 hover:text-white transition">Full Digital Suite &amp; Consulting</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="inqName" class="block text-xs text-zinc-400 mb-1.5">Your Name</label>
+                    <input id="inqName" name="name" type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500" />
+                  </div>
+                  <div>
+                    <label for="inqEmail" class="block text-xs text-zinc-400 mb-1.5">Email Address</label>
+                    <input id="inqEmail" name="email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="inqCompany" class="block text-xs text-zinc-400 mb-1.5">Company / Brand (Optional)</label>
+                    <input id="inqCompany" name="company" type="text" placeholder="Studio or startup name" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500" />
+                  </div>
+                  <div>
+                    <label for="inqTimeline" class="block text-xs text-zinc-400 mb-1.5">Target Timeline</label>
+                    <select id="inqTimeline" name="timeline" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d111a] border border-white/10 text-base sm:text-sm text-white focus:outline-none focus:border-blue-500">
+                      <option value="Fast Sprint (1-2 weeks)">Fast Sprint (1-2 weeks)</option>
+                      <option value="Standard Build (2-4 weeks)">Standard Build (2-4 weeks)</option>
+                      <option value="Full Platform (1-2 months)">Full Platform (1-2 months)</option>
+                      <option value="Flexible / Exploring">Flexible / Exploring</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="inqBrief" class="block text-xs text-zinc-400 mb-1.5">Project Details</label>
+                  <textarea id="inqBrief" name="brief" rows="3" required placeholder="Tell us what you want to build, your goals, or any reference sites..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 resize-none"></textarea>
+                </div>
+
+                <button id="inqSubmitBtn" type="submit" class="w-full py-3 rounded-full text-sm font-medium text-white btn-azure inline-flex items-center justify-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  Submit Inquiry
+                </button>
+              </form>
+
+              <!-- Inquiry Confirmation State -->
+              <div id="inquirySuccess" class="hidden p-5 rounded-xl bg-blue-500/10 border border-blue-500/30">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="check" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-medium text-white">Inquiry Logged</h4>
+                    <p id="inquirySuccessSummary" class="text-xs text-zinc-400 mt-0.5"></p>
+                  </div>
+                </div>
+                <div id="inquiryRowPreview" class="mt-4 p-3 rounded-lg bg-black/40 border border-white/10 text-[11px] font-mono text-zinc-300 overflow-x-auto"></div>
+                <button id="resetInquiryBtn" type="button" class="mt-4 px-4 py-1.5 rounded-full text-xs glass-pill text-zinc-200 hover:text-white transition">
+                  Submit another inquiry
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel 2: Direct Send Email Form -->
+            <div id="emailPanel" class="hidden">
+              <form id="directEmailForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="mailFrom" class="block text-xs text-zinc-400 mb-1.5">Your Email</label>
+                    <input id="mailFrom" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500" />
+                  </div>
+                  <div>
+                    <label for="mailSubject" class="block text-xs text-zinc-400 mb-1.5">Subject</label>
+                    <input id="mailSubject" type="text" required placeholder="Website redesign for my brand" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="mailBody" class="block text-xs text-zinc-400 mb-1.5">Message</label>
+                  <textarea id="mailBody" rows="4" required placeholder="Write your message directly to OMNIAFORE..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 resize-none"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <button type="submit" class="flex-1 min-w-[180px] py-3 px-6 rounded-full text-sm font-medium text-white btn-azure inline-flex items-center justify-center gap-2">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    Open in Mail App
+                  </button>
+                  <button id="copyEmailDraftBtn" type="button" class="py-3 px-5 rounded-full text-xs font-medium glass-pill text-zinc-200 hover:bg-white/10 transition inline-flex items-center gap-2">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    Copy Message
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-white/[0.07] py-12">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="logo-shell relative w-8 h-8 rounded-lg flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polygon points="5.5,6 10.6,6 16,20.2 16,26.8" fill="#ffffff" />
+            <polygon points="26.5,6 21.4,6 16,20.2 16,26.8" style="fill: var(--accent-light);" opacity="0.95" />
+            <polygon points="9.4,12.2 22.6,12.2 21.5,15.1 10.5,15.1" fill="#ffffff" />
+          </svg>
+        </span>
+        <span class="text-xs font-semibold tracking-[0.22em] uppercase text-white">OMNIA<span class="text-blue-400">FORE</span></span>
+        <span class="text-xs text-zinc-500">Digital Experience Lab</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-xs text-zinc-400">
+        <a href="#home" class="hover:text-white transition">Home</a>
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#work" class="hover:text-white transition">Work</a>
+        <a href="#why-us" class="hover:text-white transition">Why Us</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </div>
+
+      <p class="text-xs text-zinc-500">&copy; OMNIAFORE 2026</p>
+    </div>
+  </footer>
+
+  <!-- Case Study Preview Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card bg-[#090c12] rounded-2xl max-w-2xl w-full overflow-hidden border border-white/15 shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="relative aspect-[16/9] bg-zinc-950 shrink-0">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover" />
+        <button id="closeProjectModal" type="button" aria-label="Close project preview" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center text-white hover:bg-black/80 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 sm:p-7 overflow-y-auto">
+        <div class="flex items-center justify-between gap-3">
+          <span id="modalCategory" class="text-xs uppercase tracking-[0.18em] text-blue-400"></span>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full glass-pill text-zinc-400">Sample Showcase Slot</span>
+        </div>
+        <h3 id="modalTitle" class="mt-2 text-2xl sm:text-3xl font-medium text-white"></h3>
+        <p id="modalDesc" class="mt-3 text-sm text-zinc-400 leading-relaxed"></p>
+
+        <div class="mt-5 flex flex-wrap gap-2" id="modalTags"></div>
+
+        <div class="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <button id="modalStartSimilarBtn" type="button" class="px-5 py-2.5 rounded-full text-xs font-medium text-white btn-azure inline-flex items-center gap-2">
+            Start a Similar Project
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="modalDismissBtn" type="button" class="px-4 py-2 rounded-full text-xs text-zinc-400 hover:text-white transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-zinc-900/95 border border-white/15 text-xs text-white shadow-xl opacity-0 translate-y-2 transition-all duration-300">
+    Email copied to clipboard
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'nebula-saas',
+        title: 'Nebula Business Portal',
+        category: 'web',
+        categoryLabel: 'Website Development',
+        image: 'assets/web-dev.jpg',
+        description: 'A fast, modern web platform and dashboard redesigned to help teams track performance at a glance. Replace with a screenshot and summary of your own live website project.',
+        tags: ['Responsive Website', 'Fast Loading', 'Clean UI', 'SEO Ready']
+      },
+      {
+        id: 'velox-pay',
+        title: 'Velox Customer App',
+        category: 'mobile',
+        categoryLabel: 'Custom Software & Platforms',
+        image: 'assets/custom-software.jpg',
+        description: 'A sleek client app designed for simple everyday tracking, smooth navigation, and instant updates on mobile devices. Swap in your own software or portal showcase here.',
+        tags: ['Custom App', 'Mobile Friendly', 'User Dashboard', 'Cloud Sync']
+      },
+      {
+        id: 'monolith-brand',
+        title: 'Monolith Visual Kit',
+        category: 'brand',
+        categoryLabel: 'Graphic Design & Visuals',
+        image: 'assets/graphic-design.jpg',
+        description: 'A complete visual identity covering promotional posters, social media creatives, and dark luxury packaging. Swap in your own graphic design or brand board here.',
+        tags: ['Brand Identity', 'Poster Design', 'Social Media Kit', 'Art Direction']
+      },
+      {
+        id: 'aether-ops',
+        title: 'Aether Smart Assistant',
+        category: 'automation',
+        categoryLabel: 'AI & Business Automation',
+        image: 'assets/ai-automation.jpg',
+        description: 'An automated WhatsApp and lead-capture workflow that answers customer questions, books appointments, and updates spreadsheets automatically. Replace with your own AI workflow.',
+        tags: ['WhatsApp AI', 'Lead Automation', 'CRM Sync', '24/7 Support']
+      }
+    ];
+
+    let activeFilter = 'all';
+    let selectedService = 'Website Development';
+    let currentModalProject = null;
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyEmail() {
+      const email = 'omniafore@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          showToast('Copied ' + email);
+        }).catch(() => fallbackCopy(email));
+      } else {
+        fallbackCopy(email);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied ' + text);
+      } catch (e) {
+        showToast('Email: ' + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const items = activeFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === activeFilter);
+
+      grid.innerHTML = items.map((p) => `
+        <button type="button" data-project-id="${p.id}" class="project-card group relative text-left rounded-2xl overflow-hidden border border-white/10 aspect-[4/3] bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <img src="${p.image}" alt="${p.title}" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#05070a]/95 via-[#05070a]/25 to-transparent opacity-90 group-hover:opacity-100 transition"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-blue-400">${p.categoryLabel}</p>
+              <h3 class="mt-1 text-xl sm:text-2xl font-medium text-white">${p.title}</h3>
+            </div>
+            <span class="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-white shrink-0 group-hover:bg-blue-600 group-hover:border-blue-400 transition">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </button>
+      `).join('');
+
+      if (window.lucide) window.lucide.createIcons();
+
+      grid.querySelectorAll('[data-project-id]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const proj = PROJECTS.find((item) => item.id === card.dataset.projectId);
+          if (proj) openProjectModal(proj);
+        });
+      });
+    }
+
+    function openProjectModal(project) {
+      currentModalProject = project;
+      document.getElementById('modalImg').src = project.image;
+      document.getElementById('modalImg').alt = project.title;
+      document.getElementById('modalCategory').textContent = project.categoryLabel;
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalDesc').textContent = project.description;
+      document.getElementById('modalTags').innerHTML = project.tags
+        .map((t) => `<span class="px-3 py-1 rounded-full glass-pill text-xs text-zinc-300">${t}</span>`)
+        .join('');
+      document.getElementById('projectModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Paste your deployed Google Apps Script Web App URL here when hosting on GitHub Pages
+    const GOOGLE_SHEETS_WEB_APP_URL = '';
+    const STUDIO_EMAIL = 'omniafore@gmail.com';
+
+    function selectServiceOption(serviceName) {
+      selectedService = serviceName;
+      document.querySelectorAll('.service-opt').forEach((btn) => {
+        const isSelected = btn.dataset.serviceOpt === serviceName;
+        btn.className = isSelected
+          ? 'service-opt px-3.5 py-1.5 rounded-full text-xs font-medium bg-blue-600 text-white transition'
+          : 'service-opt px-3.5 py-1.5 rounded-full text-xs font-medium glass-pill text-zinc-300 hover:text-white transition';
+      });
+    }
+
+    function switchContactTab(mode) {
+      const isInquiry = mode === 'inquiry';
+      const tabInq = document.getElementById('tabInquiryBtn');
+      const tabMail = document.getElementById('tabEmailBtn');
+      const panelInq = document.getElementById('inquiryPanel');
+      const panelMail = document.getElementById('emailPanel');
+
+      tabInq.setAttribute('aria-selected', String(isInquiry));
+      tabMail.setAttribute('aria-selected', String(!isInquiry));
+
+      tabInq.className = isInquiry
+        ? 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-medium bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] transition inline-flex items-center justify-center gap-2'
+        : 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition inline-flex items-center justify-center gap-2';
+
+      tabMail.className = !isInquiry
+        ? 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-medium bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] transition inline-flex items-center justify-center gap-2'
+        : 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition inline-flex items-center justify-center gap-2';
+
+      panelInq.classList.toggle('hidden', !isInquiry);
+      panelMail.classList.toggle('hidden', isInquiry);
+    }
+
+    function goToInquiryForm(preselectedService) {
+      if (preselectedService) selectServiceOption(preselectedService);
+      switchContactTab('inquiry');
+      document.getElementById('inquiryForm').classList.remove('hidden');
+      document.getElementById('inquirySuccess').classList.add('hidden');
+      const contactEl = document.getElementById('contact');
+      if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Single-Active Scroll-Spy
+    const sectionIds = ['home', 'services', 'work', 'why-us', 'contact'];
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateScrollSpy() {
+      const scrollPos = window.scrollY + window.innerHeight * 0.35;
+      let currentId = 'home';
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          currentId = id;
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.dataset.nav === currentId);
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollSpy, { passive: true });
+
+    // Event Listeners
+    document.getElementById('projectFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach((b) => {
+        const active = b.dataset.filter === activeFilter;
+        b.className = active
+          ? 'filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-blue-600 text-white transition'
+          : 'filter-btn px-4 py-1.5 rounded-full text-xs font-medium glass-pill text-zinc-300 hover:text-white transition';
+      });
+      renderProjects();
+    });
+
+    document.querySelectorAll('[data-service-pick]').forEach((card) => {
+      card.addEventListener('click', () => {
+        goToInquiryForm(card.dataset.servicePick);
+      });
+    });
+
+    document.getElementById('serviceOptions').addEventListener('click', (e) => {
+      const btn = e.target.closest('.service-opt');
+      if (!btn) return;
+      selectServiceOption(btn.dataset.serviceOpt);
+    });
+
+    document.getElementById('tabInquiryBtn').addEventListener('click', () => switchContactTab('inquiry'));
+    document.getElementById('tabEmailBtn').addEventListener('click', () => switchContactTab('email'));
+
+    ['navDiscussBtn', 'heroDiscussBtn', 'mobileDiscussBtn'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', () => {
+          document.getElementById('mobileMenu').classList.add('hidden');
+          goToInquiryForm();
+        });
+      }
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.add('hidden');
+      });
+    });
+
+    document.getElementById('closeProjectModal').addEventListener('click', closeProjectModal);
+    document.getElementById('modalDismissBtn').addEventListener('click', closeProjectModal);
+    document.getElementById('projectModal').addEventListener('click', (e) => {
+      if (e.target.id === 'projectModal') closeProjectModal();
+    });
+
+    document.getElementById('modalStartSimilarBtn').addEventListener('click', () => {
+      const categoryMap = {
+        web: 'Website Development',
+        mobile: 'Custom Software & Platforms',
+        brand: 'Graphic Design & Image Editing',
+        automation: 'AI & Business Automation'
+      };
+      const service = currentModalProject ? categoryMap[currentModalProject.category] : 'Website Development';
+      closeProjectModal();
+      goToInquiryForm(service);
+    });
+
+    // Inquiry Form -> Google Sheets Web App submission
+    document.getElementById('inquiryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('inqSubmitBtn');
+      const payload = {
+        timestamp: new Date().toISOString(),
+        service: selectedService,
+        name: document.getElementById('inqName').value.trim(),
+        email: document.getElementById('inqEmail').value.trim(),
+        company: document.getElementById('inqCompany').value.trim() || '-',
+        timeline: document.getElementById('inqTimeline').value,
+        brief: document.getElementById('inqBrief').value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      let syncedLive = false;
+      if (GOOGLE_SHEETS_WEB_APP_URL && GOOGLE_SHEETS_WEB_APP_URL.startsWith('https://')) {
+        try {
+          const formData = new URLSearchParams(payload);
+          await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: formData
+          });
+          syncedLive = true;
+        } catch (err) {
+          showToast('Could not reach Sheet endpoint; saved locally in preview.');
+        }
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> Submit Inquiry';
+
+      document.getElementById('inquiryForm').classList.add('hidden');
+      document.getElementById('inquirySuccessSummary').textContent = syncedLive
+        ? `Thanks, ${payload.name}. We received your ${payload.service} inquiry and will reply within 24 hours.`
+        : `Thanks, ${payload.name}. Your ${payload.service} inquiry is ready—we will follow up within 24 hours.`;
+      document.getElementById('inquiryRowPreview').textContent =
+        `Row: [${payload.service}] | ${payload.name} <${payload.email}> | ${payload.timeline}`;
+      document.getElementById('inquirySuccess').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    document.getElementById('resetInquiryBtn').addEventListener('click', () => {
+      document.getElementById('inquiryForm').reset();
+      document.getElementById('inquiryForm').classList.remove('hidden');
+      document.getElementById('inquirySuccess').classList.add('hidden');
+    });
+
+    // Direct Send Email Form
+    document.getElementById('directEmailForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const from = document.getElementById('mailFrom').value.trim();
+      const subject = document.getElementById('mailSubject').value.trim();
+      const body = document.getElementById('mailBody').value.trim();
+      const fullBody = `From: ${from}
+
+${body}`;
+      const mailtoUrl = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
+      window.location.href = mailtoUrl;
+      showToast('Opening your email client...');
+    });
+
+    document.getElementById('copyEmailDraftBtn').addEventListener('click', () => {
+      const subject = document.getElementById('mailSubject').value.trim() || 'Project Inquiry';
+      const body = document.getElementById('mailBody').value.trim() || 'Hi OMNIAFORE team,';
+      const draft = `To: ${STUDIO_EMAIL}
+Subject: ${subject}
+
+${body}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(draft).then(() => showToast('Email draft copied')).catch(() => fallbackCopy(draft));
+      } else {
+        fallbackCopy(draft);
+      }
+    });
+
+    document.getElementById('heroCopyEmailBtn').addEventListener('click', copyEmail);
+    document.getElementById('ctaCopyEmailBtn').addEventListener('click', copyEmail);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+      }
+    });
+
+    // Dual-Canvas Studio Animation Engine: Orbital Vortex (Hero) + Silk Waves (Rest of Page)
+    const currentPalette = { r: 59, g: 130, b: 246 };
+    let mouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.4, active: false };
+
+    const bgCanvas = document.getElementById('bgCanvas');
+    const ctx = bgCanvas.getContext('2d');
+    const heroCanvas = document.getElementById('heroVortexCanvas');
+    const hctx = heroCanvas.getContext('2d');
+    const heroSection = document.getElementById('home');
+
+    let cw = 0, ch = 0, hw = 0, hh = 0, rafId = null;
+    let vortexArcs = [];
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      bgCanvas.width = Math.floor(cw * dpr);
+      bgCanvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const hRect = heroSection.getBoundingClientRect();
+      hw = Math.max(1, Math.floor(hRect.width));
+      hh = Math.max(1, Math.floor(hRect.height));
+      heroCanvas.width = Math.floor(hw * dpr);
+      heroCanvas.height = Math.floor(hh * dpr);
+      hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      vortexArcs = Array.from({ length: 44 }, (_, i) => ({
+        radius: 85 + i * 16,
+        angle: Math.random() * Math.PI * 2,
+        arcLen: 0.28 + Math.random() * 0.65,
+        speed: (0.00028 + Math.random() * 0.00045) * (i % 2 === 0 ? 1 : -0.7),
+        width: 0.75 + Math.random() * 1.15,
+        alpha: 0.06 + Math.random() * 0.17
+      }));
+    }
+
+    function updateCanvasBlend() {
+      const heroHeight = heroSection.offsetHeight || window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (window.scrollY - heroHeight * 0.25) / (heroHeight * 0.55)));
+      bgCanvas.style.opacity = progress.toFixed(3);
+      heroCanvas.style.opacity = (1 - progress * 0.85).toFixed(3);
+    }
+
+    function drawOrbitalVortexHero(t) {
+      hctx.clearRect(0, 0, hw, hh);
+      const { r, g, b } = currentPalette;
+      const cx = hw * 0.5 + (mouse.active ? (mouse.x - hw * 0.5) * 0.06 : 0);
+      const cy = hh * 0.48 + (mouse.active ? (mouse.y - hh * 0.5) * 0.06 : 0);
+
+      vortexArcs.forEach((arc, i) => {
+        const start = arc.angle + t * arc.speed;
+        const end = start + arc.arcLen;
+        hctx.beginPath();
+        hctx.arc(cx, cy, arc.radius, start, end);
+        const isBright = i % 5 === 0;
+        const isLight = document.documentElement.classList.contains('light');
+        hctx.strokeStyle = isBright
+          ? (isLight ? `rgba(15, 23, 42, ${(arc.alpha * 0.55).toFixed(3)})` : `rgba(255, 255, 255, ${(arc.alpha * 0.72).toFixed(3)})`)
+          : `rgba(${r}, ${g}, ${b}, ${(isLight ? arc.alpha * 1.35 : arc.alpha).toFixed(3)})`;
+        hctx.lineWidth = arc.width;
+        hctx.lineCap = 'round';
+        hctx.stroke();
+      });
+    }
+
+    function drawSilkWavesPage(t) {
+      ctx.clearRect(0, 0, cw, ch);
+      const { r, g, b } = currentPalette;
+      const ribbons = 5;
+      for (let j = 0; j < ribbons; j++) {
+        const yOffset = ch * (0.26 + j * 0.12);
+        const grad = ctx.createLinearGradient(0, yOffset - 130, cw, yOffset + 130);
+        grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
+        const isLight = document.documentElement.classList.contains('light');
+        grad.addColorStop(0.32, `rgba(${r}, ${g}, ${b}, ${(isLight ? 0.09 + j * 0.016 : 0.08 + j * 0.015).toFixed(3)})`);
+        grad.addColorStop(0.62, isLight ? `rgba(${r}, ${g}, ${b}, ${(0.05 + j * 0.01).toFixed(3)})` : `rgba(255, 255, 255, ${(0.05 + j * 0.009).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+        ctx.beginPath();
+        for (let x = 0; x <= cw; x += 22) {
+          const pull = mouse.active ? Math.exp(-Math.pow((x - mouse.x) / 280, 2)) * ((mouse.y - yOffset) * 0.15) : 0;
+          const y = yOffset
+            + Math.sin(x * 0.0022 + t * 0.0007 + j * 1.1) * 55
+            + Math.cos(x * 0.004 - t * 0.0005 + j) * 24
+            + pull;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.lineTo(cw, ch);
+        ctx.lineTo(0, ch);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+    }
+
+    function animateBg(t) {
+      const heroVisible = window.scrollY < (heroSection.offsetHeight || window.innerHeight) * 1.15;
+      if (heroVisible) drawOrbitalVortexHero(t);
+      if (window.scrollY > (heroSection.offsetHeight || window.innerHeight) * 0.2) drawSilkWavesPage(t);
+      rafId = requestAnimationFrame(animateBg);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      updateCanvasBlend();
+    });
+    window.addEventListener('scroll', updateCanvasBlend, { passive: true });
+    window.addEventListener('pointermove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    }, { passive: true });
+    window.addEventListener('pointerleave', () => { mouse.active = false; });
+
+    resizeCanvases();
+    updateCanvasBlend();
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(animateBg);
+
+    // Light / Dark Mode Toggle with safe storage persistence
+    function setThemeMode(mode) {
+      const isLight = mode === 'light';
+      document.documentElement.classList.toggle('light', isLight);
+      const iconEl = document.getElementById('themeModeIcon');
+      if (iconEl) {
+        iconEl.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+        if (window.lucide) window.lucide.createIcons();
+      }
+      try {
+        localStorage.setItem('omniafore_theme_mode', mode);
+      } catch (e) {}
+    }
+
+    document.getElementById('themeModeBtn').addEventListener('click', () => {
+      const nextMode = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+      setThemeMode(nextMode);
+      showToast(nextMode === 'light' ? 'Switched to Light Mode' : 'Switched to Dark Mode');
+    });
+
+    // Initialize
+    try {
+      const savedMode = localStorage.getItem('omniafore_theme_mode');
+      if (savedMode === 'light') setThemeMode('light');
+    } catch (e) {}
+    renderProjects();
+    updateScrollSpy();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
 </html>
